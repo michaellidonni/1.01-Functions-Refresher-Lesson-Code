@@ -105,7 +105,10 @@ function randomBetween() {
   - Replace it with a placeholder message like "Output cleared."
 */
 function clearOutput() {
-  // TODO: Write your code here
+  render("<p>Output cleared.</p>");
+  document.getElementById('title').innerHTML = "🍂 JS Functions Demo";
+  out.style.color = "black";
+  out.style.setProperty('background-color', '#f8f9fa', 'important');
 }
 
 // ---- Event listeners for the demo buttons ----
@@ -128,3 +131,42 @@ document.getElementById('btnClear').addEventListener('click', clearOutput)
   Write each function below, and don’t forget to connect each one 
   to a new button in index.html using addEventListener.
 */
+
+function changeTitle() {
+  const newTitle = prompt("Enter new title:");
+  if (!newTitle) {
+    render("<p> No title given! </p>");
+    return;
+  };
+  document.getElementById('title').innerHTML = newTitle;
+  render("<p>Page title changed successfully!</p>");
+}
+
+let colors = 0;
+const textColors = ["red", "green", "blue", "orange", "purple"];
+
+function cycleTextColor() {
+  const out = document.getElementById("out");
+  if (!out) return;
+  colors += 1;
+  if (colors >= textColors.length) {
+    colors = 0;
+  }
+  out.style.color = textColors[colors];
+  out.textContent = `Text color changed to ${textColors[colors]}!`;
+}
+
+function changeOutColors() {
+  const out = document.getElementById("out");
+  if (!out) return;
+  const bgColors = ["lightyellow", "lightpink", "lightgreen", "lightblue", "lavender"];
+  const txtColors = ["saddlebrown", "darkred", "seagreen", "navy", "indigo"];
+  const i = Math.floor(Math.random() * bgColors.length);
+  out.style.setProperty('background-color', bgColors[i], 'important');
+  out.style.color = txtColors[i];
+  out.textContent = `Output box colors changed to ${bgColors[i]}!`;
+}
+
+document.getElementById('btnTitle').addEventListener('click', changeTitle);
+document.getElementById('btnCycleColor').addEventListener('click', cycleTextColor);
+document.getElementById('btnOutColors').addEventListener('click', changeOutColors);
